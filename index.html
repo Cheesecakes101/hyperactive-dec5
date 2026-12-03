@@ -88,7 +88,6 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
       <span>HyperActive 360, Al Quoz, Dubai</span>
       <span>Time to be confirmed</span>
     </p>
-    <p class="demo" id="demo" hidden>Preview mode: the names below are sample names.</p>
    </div>
    <figure class="photo"><img alt="Coaches Nur (left) and Robert (right) lifting dumbbells" src="coaches.jpg" width="900" height="824"><figcaption>Your coaches: Nur &amp; Robert</figcaption></figure>
   </div>
@@ -147,17 +146,13 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
   const live = !!API;
   let state = null, mine = null, known = new Set();
 
-  // ---- Preview mode (no API URL yet) ----
-  const demo = {names:['Ernan','Aisha','Rohan','Layla','Karim','Priya','Omar','Sana','Daniel','Fatima','Zaid','Meera'],
-    capacity:40,minimum:30,deadline:'2026-12-04T23:59:00+04:00'};
-  const demoStatus = () => ({...demo,count:demo.names.length,full:demo.names.length>=demo.capacity,
-    closed:Date.now()>new Date(demo.deadline)||demo.names.length>=demo.capacity});
+  const empty = {names:[],count:0,capacity:40,minimum:30,deadline:'2026-12-04T23:59:00+04:00',full:false,closed:false};
 
   async function call(fn, arg) {
-    if (!live) return new Promise(r => setTimeout(() => {
-      if (fn === 'register') { const n = arg.name.trim().split(' ')[0]; const p = n.charAt(0).toUpperCase()+n.slice(1); demo.names.push(p); r({ok:true,publicName:p,status:demoStatus()}); }
-      else r(demoStatus());
-    }, 300));
+    if (!live) {
+      if (fn === 'register') return {ok:false, error:'Registration opens in a few minutes. Please try again shortly.', status:empty};
+      return empty;
+    }
     const res = fn === 'register'
       ? await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(arg)})
       : await fetch(API + '?t=' + Date.now());
@@ -230,7 +225,6 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
     }
   });
 
-  if (!live) $('demo').hidden = false;
   refresh();
   setInterval(refresh, live ? 10000 : 60000);
   setInterval(tick, 30000);
