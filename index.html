@@ -141,8 +141,8 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
 <script>
 {
   const $ = id => document.getElementById(id);
-  // Paste the Apps Script web app URL here. Empty = preview mode with sample names.
-  const API = '';
+  // Apps Script web app (registrations API). Sign-ups are stored in the owner's Google Sheet.
+  const API = 'https://script.google.com/macros/s/AKfycbwjjz6YqpoF8OeB4taa_1Sq56j9CiOpYsRnyMNEApPSy2Kn3gv4InRIWJ3_Nv2BtlI3cg/exec';
   const live = !!API;
   let state = null, mine = null, known = new Set();
 
