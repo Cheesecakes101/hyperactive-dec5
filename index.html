@@ -148,16 +148,33 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
 
   const empty = {names:[],count:0,capacity:40,minimum:30,deadline:'2026-12-04T23:59:00+04:00',full:false,closed:false};
 
+  async function timed(url, opts, ms) {
+    const ac = new AbortController(); const t = setTimeout(() => ac.abort(), ms);
+    try { return await fetch(url, {...opts, signal: ac.signal}); } finally { clearTimeout(t); }
+  }
+
   async function call(fn, arg) {
     if (!live) {
       if (fn === 'register') return {ok:false, error:'Registration opens in a few minutes. Please try again shortly.', status:empty};
       return empty;
     }
-    const res = fn === 'register'
-      ? await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(arg)})
-      : await fetch(API + '?t=' + Date.now());
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return res.json();
+    if (fn !== 'register') {
+      const res = await timed(API + '?t=' + Date.now(), {}, 20000);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }
+    try {
+      const res = await timed(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(arg)}, 12000);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    } catch (e) {
+      // Some browsers block or stall the POST; retry the same sign-up as a GET.
+      // The server rejects duplicates, so a double arrival can't register someone twice.
+      const q = new URLSearchParams({action:'register', name:arg.name, email:arg.email, phone:arg.phone, t:Date.now()});
+      const res = await timed(API + '?' + q, {}, 20000);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }
   }
 
   function render(s) {
@@ -214,14 +231,14 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
     if (data.name.trim().length < 2) return $('err').textContent = 'Please enter your full name.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) return $('err').textContent = 'Please enter a valid email address.';
     if (data.phone.replace(/\D/g, '').length < 7) return $('err').textContent = 'Please enter a valid phone number.';
-    $('go').disabled = true; $('go').textContent = 'Saving…';
+    $('go').disabled = true; $('go').textContent = 'Saving… (can take a few seconds)';
     try {
       const r = await call('register', data);
       if (r.status) render(r.status);
       if (!r.ok) { $('err').textContent = r.error; $('go').disabled = !!(r.status && r.status.closed); $('go').textContent = 'Count me in'; return; }
       mine = r.publicName; $('me').textContent = mine; $('f').hidden = true; $('done').hidden = false;
     } catch (err) {
-      $('err').textContent = 'Something went wrong. Please try again.'; $('go').disabled = false; $('go').textContent = 'Count me in';
+      $('err').textContent = "Couldn't reach the server. Check your connection and tap the button again. (If it keeps failing, message Manya.)"; $('go').disabled = false; $('go').textContent = 'Count me in';
     }
   });
 

@@ -4,6 +4,7 @@
  *
  * GET  <exec url>           -> public status: first names + counts
  * POST <exec url> {name,email,phone} (Content-Type text/plain) -> register
+ * GET  <exec url>?action=register&name=&email=&phone= -> same, fallback for browsers that block the POST
  *
  * Privacy: full name, email and phone are written only to the Google Sheet.
  * Responses only ever contain first names and counts.
@@ -22,7 +23,9 @@ function setup() {
   Logger.log('Sheet: ' + sheet_().getParent().getUrl());
 }
 
-function doGet() {
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.action === 'register') return json_(register_(p));   // fallback when POST is blocked
   return json_(status_(rows_(sheet_())));
 }
 
