@@ -1,6 +1,6 @@
 # HyperActive 360 · Free session for Andrew & team
 
-Sign-up page for a free HyperActive 360 session for Andrew Cook and his team, with coaches Robert & Nur. No date yet: each sign-up ticks the days and times that suit them, and the page shows the vote counts. Up to 20 spots.
+Sign-up page for a free HyperActive 360 session for Andrew Cook and his team, with coaches Robert & Nur. No date yet: each sign-up ticks the days and times that suit them, and the page shows the vote counts. Up to 40 spots.
 
 (This repo previously hosted the Ernan & friends page for Sat 5 Dec; that version is in the git history, and its sign-ups stay in the "HyperActive 5 Dec — Registrations" Sheet.)
 

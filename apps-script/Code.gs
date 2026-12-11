@@ -13,7 +13,7 @@
  */
 
 const CONFIG = {
-  CAPACITY: 20,                              // total spots
+  CAPACITY: 40,                              // total spots
   MINIMUM: 0,                                // no minimum for this session
   DEADLINE: '2027-01-31T23:59:00+04:00',     // registrations close (Dubai time)
   SHEET_TITLE: 'HyperActive — Andrew & team sign-ups',
