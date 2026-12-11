@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HyperActive 360 · 5 Dec</title>
-<meta name="description" content="Free session at HyperActive 360 with coaches Robert & Nur, Saturday 5 December. Register your spot.">
-<meta property="og:title" content="Free HyperActive 360 session · Sat 5 Dec">
-<meta property="og:description" content="30 sign-ups unlock a private session with coaches Robert & Nur. Save your spot.">
+<title>HyperActive 360 · Andrew &amp; team</title>
+<meta name="description" content="A free HyperActive 360 session for Andrew and team, with coaches Robert & Nur. We put the fun in functional.">
+<meta property="og:title" content="A free HyperActive 360 session for Andrew &amp; team">
+<meta property="og:description" content="We put the fun in functional. Save your spot and tell us which days work.">
 <meta property="og:image" content="https://ernan.manyadsouza.tech/coaches.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: high-energy invite from a neon fitness arena, friendly and direct
-   IDEA: the arena's scoreboard — a live score racing to 30, 40 lit player slots
-   PICTURE: big glowing counter + progress track with the 30 line, then the 40-slot board
+   IDEA: the arena's team sheet — a live count, day/time votes, 20 lit player slots
+   PICTURE: big glowing counter + vote tiles, then the slot board
    COLOUR and TYPE: near-black #050509, HyperActive blue #2BA8FF, hot pink #FF2E9F; Chakra Petch + Inter
    LAYOUT: title band, scoreboard + form side by side (stacked on phones), slot board below */
 :root{color-scheme:dark;--bg:#050509;--panel:#0d0f1a;--line:#1e2236;--ink:#f2f4fb;--mute:#9aa1bb;--blue:#2BA8FF;--pink:#FF2E9F;--ok:#54F20A}
@@ -74,6 +74,21 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}button:disabled{o
 .slot.new{animation:pop .9s}@keyframes pop{0%{box-shadow:0 0 0 0 rgba(84,242,10,.8)}100%{box-shadow:0 0 0 14px rgba(84,242,10,0)}}
 @media(prefers-reduced-motion:reduce){.slot.new{animation:none}.fill{transition:none}}
 footer{color:var(--mute);font-size:13px;padding:0 0 40px}
+.tag{font:700 clamp(18px,2.4vw,24px) "Chakra Petch";margin:0 0 14px;background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.why{margin:18px 0 0;color:var(--mute);font-size:15px}.why strong{color:var(--ink)}
+fieldset{border:0;margin:14px 0 0;padding:0}legend{font-weight:600;font-size:14px;padding:0;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:500;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #2a2f49;border-radius:999px;background:#07080f;color:var(--mute)}
+.chips input:checked+span{border-color:var(--blue);background:rgba(43,168,255,.15);color:var(--ink)}
+.chips input:focus-visible+span{outline:2px solid var(--blue);outline-offset:1px}
+.votes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}
+.votes.t{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vote{border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:13px;color:var(--mute)}
+.vote b{display:block;font:700 20px "Chakra Petch";color:var(--ink)}
+.vote.top{border-color:var(--pink);background:rgba(255,46,159,.1)}.vote.top b{color:var(--pink)}
+.vlabel{font-size:13px;color:var(--mute);margin:18px 0 0}
 </style>
 </head>
 <body>
@@ -81,9 +96,10 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
   <div class="wrap hero">
    <div>
     <div class="brand">HYPERACTIVE<b>360</b></div>
-    <h1>A free session, just for Ernan and friends</h1>
+    <h1>A free session, just for Andrew and team</h1>
+    <p class="tag">We put the fun in functional.</p>
     <p class="meta">
-      <span><strong>Saturday, 5 December, 10–10:45 am</strong></span>
+      <span><strong id="when">Date: we'll pick it together</strong></span>
       <span>Coaches <strong>Robert &amp; Nur</strong></span>
       <span>HyperActive 360, Al Quoz, Dubai</span>
     </p>
@@ -96,22 +112,27 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
   <section class="top">
     <div class="card" aria-live="polite">
       <div class="score">
-        <span class="num" id="num">0</span><span class="of">/ <span id="min">30</span> to unlock</span>
+        <span class="num" id="num">0</span><span class="of">on the team list</span>
         <span class="live"><i></i>Live</span>
       </div>
       <p class="msg" id="msg">Loading…</p>
-      <div class="track" aria-hidden="true"><div class="fill" id="fill" style="width:0"></div><div class="mark" id="mark"></div></div>
-      <div class="ticks" aria-hidden="true"><span style="left:0">0</span><span id="tmin">30 needed</span><span style="left:100%" id="tcap">40</span></div>
       <div class="facts">
-        <div><span class="k" id="fneed">–</span><small>still needed</small></div>
+        <div><span class="k">Free</span><small>for your whole team</small></div>
+        <div><span class="k">Age 4+</span><small>children love it too</small></div>
         <div><span class="k" id="fleft">–</span><small>spots left</small></div>
-        <div><span class="k" id="fclock">–</span><small id="fclockl">until registration closes</small></div>
       </div>
+      <div id="votebox">
+        <p class="vlabel">Days that work so far</p>
+        <div class="votes" id="vdays"></div>
+        <p class="vlabel">Times that work so far</p>
+        <div class="votes t" id="vtimes"></div>
+      </div>
+      <p class="why">Try it as a team first. <strong>Children as young as 4 have enjoyed HyperActive 360 sessions</strong>, so you'll see first-hand how it could work for your schools and their PE classes.</p>
     </div>
 
     <div class="card" id="formcard">
       <h2>Save your spot</h2>
-      <p class="sub">If 30 people sign up before registration closes, we run the session just for this group. It's free.</p>
+      <p class="sub" id="formsub">Add your name and tick the days and times that suit you. We'll pick the slot that works for most of the team. It's free.</p>
       <form id="f" novalidate>
         <label for="name">Full name</label>
         <input id="name" name="name" autocomplete="name" required maxlength="80">
@@ -119,13 +140,17 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
         <input id="email" name="email" type="email" autocomplete="email" required maxlength="120">
         <label for="phone">Phone (WhatsApp)</label>
         <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+971 …">
+        <div id="pickers">
+          <fieldset><legend>Days that work for you</legend><div class="chips" id="cdays"></div></fieldset>
+          <fieldset><legend>Times that work for you</legend><div class="chips" id="ctimes"></div></fieldset>
+        </div>
         <button id="go" type="submit">Count me in</button>
         <p class="err" id="err" role="alert"></p>
         <p class="note">Only your first name appears on this page. Your full name, email and phone go only to the HyperActive 360 team, to confirm the session with you.</p>
       </form>
       <div class="done" id="done" hidden>
         <div class="k">You're in, <span id="me"></span>!</div>
-        <p class="sub">We'll message you on WhatsApp once we hit 30. Share this page with friends to get there faster.</p>
+        <p class="sub" id="donesub">We'll message you on WhatsApp once the date is set. Share this page with your team so everyone can add their name.</p>
       </div>
     </div>
   </section>
@@ -135,17 +160,32 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
     <ol class="slots" id="slots"></ol>
   </section>
 </main>
-<footer class="wrap">Pink slots are the ones that get us to 30.</footer>
+<footer class="wrap">HyperActive 360 · Al Quoz, Dubai</footer>
 
 <script>
 {
   const $ = id => document.getElementById(id);
   // Apps Script web app (registrations API). Sign-ups are stored in the owner's Google Sheet.
   const API = 'https://script.google.com/macros/s/AKfycbwjjz6YqpoF8OeB4taa_1Sq56j9CiOpYsRnyMNEApPSy2Kn3gv4InRIWJ3_Nv2BtlI3cg/exec';
-  const live = !!API;
+  // Once a date is agreed, put it here (e.g. 'Saturday, 9 January, 10–10:45 am'). The day/time picker then disappears.
+  const DATE = '';
+  const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], TIMES = ['Morning','Afternoon','Evening'];
   let state = null, mine = null, known = new Set();
 
-  const empty = {names:[],count:0,capacity:40,minimum:30,deadline:'2026-12-04T23:59:00+04:00',full:false,closed:false};
+  if (DATE) {
+    $('when').textContent = DATE; $('pickers').hidden = true; $('votebox').hidden = true;
+    $('formsub').textContent = "Add your name to join the team list. It's free.";
+    $('donesub').textContent = "See you on " + DATE + ". Share this page with your team so everyone can add their name.";
+  }
+
+  function chips(box, list, name) {
+    for (const v of list) {
+      const l = document.createElement('label'), i = document.createElement('input'), sp = document.createElement('span');
+      i.type = 'checkbox'; i.name = name; i.value = v; sp.textContent = v; l.append(i, sp); $(box).append(l);
+    }
+  }
+  chips('cdays', DAYS, 'days'); chips('ctimes', TIMES, 'times');
+  const picked = name => [...document.querySelectorAll('input[name=' + name + ']:checked')].map(i => i.value).join(',');
 
   async function timed(url, opts, ms) {
     const ac = new AbortController(); const t = setTimeout(() => ac.abort(), ms);
@@ -153,10 +193,6 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
   }
 
   async function call(fn, arg) {
-    if (!live) {
-      if (fn === 'register') return {ok:false, error:'Registration opens in a few minutes. Please try again shortly.', status:empty};
-      return empty;
-    }
     if (fn !== 'register') {
       const res = await timed(API + '?t=' + Date.now(), {}, 20000);
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -169,35 +205,39 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
     } catch (e) {
       // Some browsers block or stall the POST; retry the same sign-up as a GET.
       // The server rejects duplicates, so a double arrival can't register someone twice.
-      const q = new URLSearchParams({action:'register', name:arg.name, email:arg.email, phone:arg.phone, t:Date.now()});
+      const q = new URLSearchParams({...arg, action:'register', t:Date.now()});
       const res = await timed(API + '?' + q, {}, 20000);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     }
   }
 
+  function votes(box, list, counts) {
+    const el = $(box); el.textContent = '';
+    const max = Math.max(0, ...list.map(k => counts[k] || 0));
+    for (const k of list) {
+      const n = counts[k] || 0, d = document.createElement('div'), b = document.createElement('b');
+      d.className = 'vote' + (max && n === max ? ' top' : ''); b.textContent = n; d.append(b, k); el.append(d);
+    }
+  }
+
   function render(s) {
     state = s;
-    const {count, minimum:min, capacity:cap} = s;
-    const reached = count >= min;
-    $('num').textContent = count; $('num').classList.toggle('won', reached);
-    $('min').textContent = min; $('tmin').textContent = min + ' needed'; $('tcap').textContent = cap;
-    $('fill').style.width = Math.min(100, count / cap * 100) + '%';
-    $('mark').style.left = $('tmin').style.left = (min / cap * 100) + '%';
-    $('fneed').textContent = Math.max(0, min - count);
+    const {count, capacity:cap} = s;
+    $('num').textContent = count;
     $('fleft').textContent = Math.max(0, cap - count);
-    const past = Date.now() > new Date(s.deadline);
     $('msg').textContent =
-      s.full ? 'All ' + cap + ' spots are taken. The session is on!' :
-      reached ? "We hit " + min + "! The session is on. " + (cap - count) + " spots still open." :
-      past ? 'Registration has closed.' :
-      (min - count) + ' more ' + (min - count === 1 ? 'person' : 'people') + ' needed to lock in the session.';
+      s.full ? 'All ' + cap + ' spots are taken.' :
+      s.closed ? 'Sign-ups have closed.' :
+      count === 0 ? 'Be the first on the list.' :
+      count + (count === 1 ? ' person is' : ' people are') + ' in. ' + (cap - count) + ' spots still open.';
     $('bcount').textContent = count + ' of ' + cap + ' spots filled';
+    votes('vdays', DAYS, s.days || {}); votes('vtimes', TIMES, s.times || {});
 
     const ol = $('slots'); ol.textContent = '';
     for (let i = 0; i < cap; i++) {
       const li = document.createElement('li'), n = s.names[i];
-      li.className = 'slot' + (n ? ' on' : '') + (i < min ? ' min' : '');
+      li.className = 'slot' + (n ? ' on' : '');
       const b = document.createElement('b'); b.textContent = String(i + 1).padStart(2, '0');
       const sp = document.createElement('span'); sp.textContent = n || 'Open spot';
       li.append(b, sp);
@@ -206,30 +246,22 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
       ol.append(li);
     }
     known = new Set(s.names.map((n, i) => i + ':' + n));
-    if (s.closed && !mine) { $('go').disabled = true; $('go').textContent = s.full ? 'Fully booked' : 'Registration closed'; }
-    tick();
-  }
-
-  function tick() {
-    if (!state) return;
-    const ms = new Date(state.deadline) - Date.now();
-    if (ms <= 0) { $('fclock').textContent = 'Closed'; $('fclockl').textContent = 'registration'; return; }
-    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
-    $('fclock').textContent = d ? d + 'd ' + h + 'h' : h + 'h ' + m + 'm';
+    if (s.closed && !mine) { $('go').disabled = true; $('go').textContent = s.full ? 'Fully booked' : 'Sign-ups closed'; }
   }
 
   async function refresh() {
     try { render(await call('getStatus')); }
-    catch (e) { $('msg').textContent = "Couldn't load the live count. Refresh the page to try again."; }
+    catch (e) { $('msg').textContent = "Couldn't load the live list. Refresh the page to try again."; }
   }
 
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
-    const data = {name:$('name').value, email:$('email').value, phone:$('phone').value};
+    const data = {name:$('name').value, email:$('email').value, phone:$('phone').value, days:picked('days'), times:picked('times')};
     $('err').textContent = '';
     if (data.name.trim().length < 2) return $('err').textContent = 'Please enter your full name.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) return $('err').textContent = 'Please enter a valid email address.';
     if (data.phone.replace(/\D/g, '').length < 7) return $('err').textContent = 'Please enter a valid phone number.';
+    if (!DATE && (!data.days || !data.times)) return $('err').textContent = 'Please tick at least one day and one time that work for you.';
     $('go').disabled = true; $('go').textContent = 'Saving… (can take a few seconds)';
     try {
       const r = await call('register', data);
@@ -242,8 +274,7 @@ footer{color:var(--mute);font-size:13px;padding:0 0 40px}
   });
 
   refresh();
-  setInterval(refresh, live ? 10000 : 60000);
-  setInterval(tick, 30000);
+  setInterval(refresh, 10000);
 }
 </script>
 </body>
