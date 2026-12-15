@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Email signature – HyperActive 360</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f3f4f6;margin:0;padding:24px;color:#111}
+.wrap{max-width:640px;margin:0 auto}
+.how{background:#fff;border-radius:10px;padding:16px 20px;margin-bottom:16px;font-size:14px;line-height:1.5}
+.how ol{margin:6px 0 0 18px;padding:0}
+button{background:#FF2E9F;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px;font-weight:bold;cursor:pointer}
+#ok{margin-left:10px;color:#0a7d32;font-weight:bold;display:none}
+.card{background:#fff;border-radius:10px;padding:24px}
+</style></head><body><div class="wrap">
+<div class="how"><b>How to add this to Gmail</b>
+<ol><li>Press <b>Copy signature</b> below.</li>
+<li>In Gmail on a computer: gear icon → <b>See all settings</b> → <b>General</b> → <b>Signature</b> → <b>Create new</b>.</li>
+<li>Click in the box and paste (Ctrl+V or Cmd+V).</li>
+<li>Under "Signature defaults", pick it for new emails and replies.</li>
+<li>Scroll down and press <b>Save Changes</b>.</li></ol>
+<p style="margin:10px 0 0"><button onclick="copySig()">Copy signature</button><span id="ok">Copied ✓</span></p></div>
+
+<div class="card"><div id="sig">
+<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222222;line-height:1.45;border-collapse:collapse">
+<tr><td style="padding:0 0 14px 0;font-size:14px;color:#222222">Best regards,</td></tr>
+<tr><td style="padding:0;font-size:16px;font-weight:bold;color:#FF2E9F">Manya D'Souza</td></tr>
+<tr><td style="padding:2px 0 14px 0;font-size:13px;font-weight:bold;color:#111111">Business Development &amp; Social Media Executive</td></tr>
+<tr><td style="padding:0 0 4px 0"><a href="https://hyperfit360.com" style="text-decoration:none"><img src="https://andrew.manyadsouza.tech/email/hyperactive-logo-email.png" width="200" height="134" alt="HyperActive 360" style="display:block;border:0;border-radius:6px;width:200px;height:134px"></a></td></tr>
+<tr><td style="padding:0 0 14px 0;font-size:12px;font-weight:bold;letter-spacing:1px;color:#2BA8FF">STEP INSIDE <span style="color:#FF2E9F">THE GAME</span></td></tr>
+<tr><td style="padding:0;font-size:13px;color:#555555">HyperActive 360</td></tr>
+<tr><td style="padding:0 0 12px 0;font-size:13px;color:#555555">Arena at Chaos Karts, Al Quoz, Dubai, UAE</td></tr>
+<tr><td style="padding:0;font-size:13px;color:#222222"><span style="color:#FF2E9F;font-weight:bold">M</span>&nbsp; <a href="tel:+971" style="color:#1a0dab">[your mobile]</a></td></tr>
+<tr><td style="padding:0;font-size:13px;color:#222222"><span style="color:#FF2E9F;font-weight:bold">E</span>&nbsp; <a href="mailto:" style="color:#1a0dab">[your work email]</a>&nbsp;&nbsp; <span style="color:#2BA8FF;font-weight:bold">W</span>&nbsp; <a href="https://hyperfit360.com" style="color:#1a0dab">hyperfit360.com</a></td></tr>
+<tr><td style="padding:0 0 18px 0;font-size:13px;color:#222222"><span style="color:#2BA8FF;font-weight:bold">IG</span>&nbsp; <a href="https://www.instagram.com/hyperactive_360/" style="color:#1a0dab">@hyperactive_360</a></td></tr>
+<tr><td style="padding:0;font-size:11px;color:#888888;line-height:1.4">This email and any attachments are confidential and meant only for the person they are addressed to.<br>If you got it by mistake, please tell the sender and delete it.<br>To see how we handle your data, please read our <a href="https://andrew.manyadsouza.tech/privacy.html" style="color:#888888">privacy policy</a>.</td></tr>
+</table>
+</div></div></div>
+<script>
+function copySig(){var el=document.getElementById('sig');var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+if(ok){s.removeAllRanges();var o=document.getElementById('ok');o.style.display='inline';setTimeout(function(){o.style.display='none'},2500);}else{alert('Your browser blocked copying. The signature is selected: press Ctrl+C (or Cmd+C).');}}
+</script></body></html>
