@@ -186,6 +186,7 @@
     var msg = 'Hi HyperActive 360! I’m ' + d.name + '. I’d like ' + (PLAN_TXT[d.plan] || 'to book') +
       (d.people ? ' for ' + d.people + (d.people === '1' ? ' person' : ' people') : '') +
       (d.slots ? '. Slots that suit me: ' + d.slots : '') + (d.org ? '. Organisation: ' + d.org : '') + (d.date ? '. Date: ' + d.date : '') + '.';
+    var wv = $('#done-waiver'); if (wv) { if (C.WAIVER_URL) wv.href = C.WAIVER_URL; else wv.closest('li').hidden = true; }
     $('#done-wa').href = waLink(msg); $('#done-wa').target = '_blank'; $('#done-wa').rel = 'noopener';
     $('#done-title').textContent = saved ? 'Thanks, ' + first + '! You’re on the list.' : 'Almost there, ' + first + '. Tap below to send it on WhatsApp.';
     form.hidden = true; $('#done').hidden = false;

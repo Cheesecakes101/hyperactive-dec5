@@ -10,6 +10,9 @@ window.HA_CONFIG = {
   META_PIXEL_ID: '',     // Events Manager → Data sources → your pixel → 15-16 digit ID
   GA4_ID: '',            // Google Analytics → Admin → Data streams → "G-XXXXXXXXXX"
 
+  // Digital waiver + session booking (current system). Shown after someone sends the form. Leave '' to hide.
+  WAIVER_URL: 'https://hyperfit360.com/signup?source=trial',
+
   // Opening day (Dubai time). Before this, buttons say "Reserve"; after, "Book".
   OPENS: '2027-01-01T00:00:00+04:00'
 };
