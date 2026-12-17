@@ -4,7 +4,7 @@ window.HA_CONFIG = {
   API: 'https://script.google.com/macros/s/AKfycbwjjz6YqpoF8OeB4taa_1Sq56j9CiOpYsRnyMNEApPSy2Kn3gv4InRIWJ3_Nv2BtlI3cg/exec',
 
   // WhatsApp number in international format, digits only.
-  WHATSAPP: '971543544800',
+  WHATSAPP: '971521148857',
 
   // Paste IDs here to switch tracking on. Leave empty ('') to keep it off.
   META_PIXEL_ID: '',     // Events Manager → Data sources → your pixel → 15-16 digit ID
