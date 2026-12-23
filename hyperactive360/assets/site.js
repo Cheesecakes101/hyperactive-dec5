@@ -3,7 +3,7 @@
   var C = window.HA_CONFIG || {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var preOpen = Date.now() < new Date(C.OPENS || 0).getTime();
+  var preOpen = false;
 
   /* ---------- Tracking (loads only when an ID is set in config.js) ---------- */
   if (C.META_PIXEL_ID) {
@@ -36,13 +36,13 @@
   // Use ?a=parents (etc.) in the ad link, or put the ad name in utm_content (e.g. "ANG3-PARENTS static a").
   var ANGLES = {
     gym: { t: 'Hate the gym? <span class="grad">Same.</span>' },
-    resolution: { t: 'A resolution you’ll <span class="grad">actually keep.</span>', s: 'Most January resolutions die because the gym is boring. Ours is a game. The floor and walls light up and react to every move, and two coaches turn it into a full-body workout you’ll look forward to.' },
-    parents: { t: 'The weekend plan where <span class="grad">you play too.</span>', s: 'Most kids’ activities in Dubai, you sit and watch. Not here. Our coaches turn a full-body workout into a game for the whole family, and nobody checks a phone for an hour. Ages 6+.', cta: 'Book a family session · AED 249', plan: 'family', people: '4', b: 'Family of four is AED 249.' },
-    beginners: { t: 'Never trained? <span class="grad">Perfect.</span>', s: 'Our two coaches have more than 60 years’ experience between them, and they love getting everyday people moving. They set every game to your level. No mirrors, no judging. You just play.' },
-    desk: { t: 'Desk all day? <span class="grad">Swap the scroll for a game.</span>', s: 'The most fun hour of your week is a real functional workout that plays like a game. Wednesday evening classes in Al Quoz.', slot: 'Wed evening' },
-    friends: { t: 'Skip brunch. <span class="grad">Compete instead.</span>', s: 'Bring your friends and compete as a team in an arena that lights up with every move. A real workout, and a lot of laughing. Weekend mornings in Al Quoz.', people: '3', b: 'AED 59 each for your first session.' },
-    runners: { t: 'Cross-training that <span class="grad">feels like a game.</span>', s: 'Add sprints, agility and reaction games on a lit-up floor, coached by trainers with 60+ years’ experience. Indoors and air-conditioned.' },
-    waitlist: { t: 'Back 1 January. <span class="grad">Get first pick.</span>', s: 'We put the fun in functional. Join the opening list: the first 40 get first pick of opening-week slots and the AED 59 intro session.' }
+    resolution: { t: 'A resolution you’ll <span class="grad">actually keep.</span>', s: 'Most January resolutions die because the gym is boring. This isn’t. The floor and walls light up and react to every move, and two coaches turn it into a full-body workout you’ll look forward to.' },
+    parents: { t: 'The Saturday plan where <span class="grad">you join in too.</span>', s: 'Most kids’ activities in Dubai, you sit and watch. Not here. Our coaches run a full-body session for the whole family, and nobody checks a phone. Ages 6+.', cta: 'Claim free family spots' },
+    beginners: { t: 'Never trained? <span class="grad">Perfect.</span>', s: 'Our two coaches have more than 60 years’ experience between them, and they love getting everyday people moving. They set every round to your level. No mirrors, no judging.' },
+    desk: { t: 'Desk all day? <span class="grad">Swap the scroll for a session.</span>', s: 'A real functional workout in a room that lights up with every move. Wednesday 7pm in Al Quoz.' },
+    friends: { t: 'Skip brunch. <span class="grad">Compete instead.</span>', s: 'Bring your friends and compete as a team in an arena that lights up with every move. A real workout, and a lot of laughing. Your friend’s first session is free too.', cta: 'Claim free spots for us' },
+    runners: { t: 'Cross-training that <span class="grad">never gets boring.</span>', s: 'Add sprints, agility and reaction drills on a lit-up floor, coached by trainers with 60+ years’ experience. Indoors and air-conditioned.' },
+    waitlist: { t: 'Your first session <span class="grad">is free.</span>', s: 'We put the fun in functional. The first 40 sign-ups get a free first session, and they can bring a friend free too.' }
   };
   function detectAngle() {
     var raw = ((src.a || '') + ' ' + (src.utm_content || '') + ' ' + (src.utm_campaign || '')).toLowerCase();
@@ -57,25 +57,15 @@
     $('#h-title').innerHTML = A.t;
     if (A.s) $('#h-sub').textContent = A.s;
     if (A.cta) $('#h-cta-label').textContent = A.cta;
-    if (A.plan) $('#h-cta').dataset.plan = A.plan;
-    if (A.people) $('#h-cta').dataset.people = A.people;
-    if (A.slot) $('#h-cta').dataset.slot = A.slot;
-    if (A.b && $('#b-title')) $('#b-title').textContent = A.b;
-    // preset the form for this visitor
-    setTimeout(function () { preset({ plan: A.plan, people: A.people, slot: A.slot }); }, 0);
   }
 
-  /* ---------- Before / after opening day ---------- */
-  $$('[data-pre]').forEach(function (el) { el.hidden = !preOpen; });
-  $$('[data-post]').forEach(function (el) { el.hidden = preOpen; });
-  if (!preOpen) {
-    $$('#f-submit [data-cta-label]').forEach(function (el) { el.textContent = 'Book my AED 59 session'; });
-    if ($('#h-micro')) $('#h-micro').textContent = 'No payment needed to book. We confirm your slot on WhatsApp.';
-  }
+  /* ---------- First session date + free spots (from config.js) ---------- */
+  if (C.FIRST_SESSION_LABEL) $$('[data-first]').forEach(function (el) { el.textContent = C.FIRST_SESSION_LABEL; });
+  if (C.FREE_SPOTS) $$('[data-spots]').forEach(function (el) { el.textContent = C.FREE_SPOTS; });
 
   /* ---------- WhatsApp links ---------- */
   function waLink(text) { return 'https://wa.me/' + C.WHATSAPP + '?text=' + encodeURIComponent(text); }
-  var waDefault = document.body.dataset.wa || 'Hi HyperActive 360! I’d like to book a session.';
+  var waDefault = document.body.dataset.wa || 'Hi HyperActive 360! I’d like to join the waitlist.';
   $$('[data-wa]').forEach(function (a) {
     a.href = waLink(waDefault); a.target = '_blank'; a.rel = 'noopener';
     a.addEventListener('click', function () { track('whatsapp_clicked', { location: a.dataset.wa }, 'Contact'); });

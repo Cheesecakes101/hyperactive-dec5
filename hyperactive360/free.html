@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free first session + bring a friend free · HyperActive 360 Dubai</title>
+<meta name="description" content="Launch offer: the first 40 sign-ups get a free first session at HyperActive 360 in Al Quoz, Dubai, and each can bring a friend free. Takes 30 seconds.">
+<link rel="canonical" href="https://andrew.manyadsouza.tech/hyperactive360/free.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HyperActive 360">
+<meta property="og:title" content="Your first HyperActive 360 session is free (and your friend's too)">
+<meta property="og:description" content="First 40 sign-ups only. An immersive, coach-led workout in Al Quoz, Dubai. We put the fun in functional.">
+<meta property="og:image" content="https://andrew.manyadsouza.tech/hyperactive360/assets/og-free.jpg">
+<meta property="og:url" content="https://andrew.manyadsouza.tech/hyperactive360/free.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05060f">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/free.css?v=6">
+</head>
+<body class="free-page" data-wa="Hi HyperActive 360! I'd like to ask about the free first session.">
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="./" class="brand" aria-label="HyperActive 360 home"><img src="assets/logo.png" alt="HyperActive 360" width="105" height="68"></a>
+    <nav class="nav" aria-label="Main"><a href="./#how">How it works</a><a href="./#when">Timetable</a><a href="./#faq">FAQ</a></nav>
+    <a href="#" class="btn btn-sm btn-ghost" data-wa="free-nav">WhatsApp us</a>
+  </div>
+</header>
+
+<main class="fr">
+  <div class="fr-bg" aria-hidden="true"><video src="assets/hero.mp4" poster="assets/hero-poster.jpg" autoplay muted loop playsinline></video></div>
+
+  <div class="wrap fr-in">
+    <section class="fr-copy">
+      <p class="fr-invite" id="invite" hidden></p>
+      <p class="kicker">Launch offer · first <span data-spots>40</span> only</p>
+      <h1>Your first session is <span class="grad">free.</span><br>Bring a friend. <span class="grad">Also free.</span></h1>
+      <p class="lead">A real full-body workout in an arena that lights up and reacts to every move. Coached live by Robert and Nur. No mirrors, no machines, no judging.</p>
+
+      <div class="meter" id="meter" hidden>
+        <div class="meter-top"><b><span id="left">40</span> of <span data-spots>40</span> free spots left</b><span class="mute" id="taken"></span></div>
+        <div class="bar"><i id="bar" style="width:0"></i></div>
+      </div>
+
+    </section>
+
+      <ul class="perks fr-perks">
+        <li><span class="ic">✦</span><div><b>First session <span data-first>Wednesday 6 January, 7pm</span></b><small>Then Saturdays 10am, Tuesday mornings and Wednesdays 7pm.</small></div></li>
+        <li><span class="ic">✦</span><div><b>Bring a friend free</b><small>After you sign up you get a link. Your friend uses it and their first session is free too.</small></div></li>
+        <li><span class="ic">✦</span><div><b>Ages 6 and up</b><small>Beginners welcome. A parent or guardian signs up for a child.</small></div></li>
+        <li><span class="ic">✦</span><div><b>No payment, no card</b><small>We confirm your slot on WhatsApp.</small></div></li>
+      </ul>
+
+    <section class="fr-card" aria-labelledby="ft">
+      <div class="card-glow" aria-hidden="true"></div>
+      <form id="free-form" novalidate onsubmit="return false">
+        <h2 id="ft">Claim your free spot</h2>
+        <p class="mute fr-sub">Takes 30 seconds.</p>
+
+        <div class="fl">
+          <input id="n" name="name" autocomplete="name" required maxlength="80" placeholder=" ">
+          <label for="n">Full name</label>
+        </div>
+        <div class="fl">
+          <input id="e" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" placeholder=" ">
+          <label for="e">Email</label>
+        </div>
+        <div class="fl">
+          <input id="p" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder=" " value="+971 ">
+          <label for="p">Phone (WhatsApp)</label>
+        </div>
+
+        <fieldset class="bday">
+          <legend>Birthday</legend>
+          <div class="bday-row">
+            <select name="bd" aria-label="Day" autocomplete="bday-day" required><option value="">Day</option></select>
+            <select name="bm" aria-label="Month" autocomplete="bday-month" required><option value="">Month</option></select>
+            <select name="by" aria-label="Year" autocomplete="bday-year" required><option value="">Year</option></select>
+          </div>
+          <p class="hint" id="age-note" hidden>Signing up a child? A parent or guardian should fill this in, using their own email and phone.</p>
+        </fieldset>
+
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="err" id="err" role="alert" hidden></p>
+
+        <button class="btn btn-xl btn-block shine" type="submit" id="go"><span id="go-label">Claim my free session</span></button>
+        <p class="fine">By signing up you agree we can contact you on WhatsApp, phone or email about your session. We never sell your details. <a href="privacy.html">Privacy policy</a>.</p>
+      </form>
+
+      <div id="ok" class="fr-ok" hidden>
+        <div class="ticket">
+          <p class="kicker" id="ok-kicker">You're in</p>
+          <h2 id="ok-title">See you there!</h2>
+          <p class="ticket-line"><span>Free first session</span><b data-first>Wednesday 6 January, 7pm</b></p>
+          <p class="ticket-line"><span>Where</span><b>Al Quoz, Dubai</b></p>
+        </div>
+
+        <ol class="next">
+          <li class="ok"><b>Spot saved</b><span>We'll message you on WhatsApp with your exact time.</span></li>
+          <li><b>Bring a friend free</b><span>Send them your link. When they sign up with it, their first session is free too.</span>
+            <div class="share">
+              <a href="#" class="btn btn-wa" id="share-wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+              <button type="button" class="btn btn-ghost" id="copy">Copy link</button>
+            </div>
+          </li>
+          <li id="waiver-step"><b>Sign the digital waiver</b><span>About 2 minutes. Everyone signs one before their first session (parents sign for kids).</span><a href="#" class="btn btn-alt" id="waiver" target="_blank" rel="noopener">Sign the waiver</a></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><img src="assets/logo.png" alt="HyperActive 360" width="120" height="77" loading="lazy"><p class="mute">We put the fun in functional.</p></div>
+    <div><b>Visit</b><p>Al Quoz, Dubai, UAE<br><a href="https://maps.google.com/?q=Chaos+Karts+Al+Quoz+Dubai" target="_blank" rel="noopener">Directions</a></p></div>
+    <div><b>Contact</b><p><a href="tel:+971521148857">+971 52 114 8857</a><br><a href="mailto:rob@hyperactive360.com">rob@hyperactive360.com</a></p></div>
+    <div><b>More</b><p><a href="./">Home</a><br><a href="privacy.html">Privacy policy</a></p></div>
+  </div>
+  <p class="wrap mute small">© 2027 HyperActive 360 · Dubai, UAE</p>
+</footer>
+
+<script src="assets/config.js?v=6"></script>
+<script src="assets/site.js?v=6"></script>
+<script src="assets/free.js?v=6"></script>
+</body>
+</html>

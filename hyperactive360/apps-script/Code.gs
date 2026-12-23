@@ -29,6 +29,7 @@ function setup() {
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
+  if (p.action === 'freecount') return json_(freeCount_());     // free-session counter (numbers only)
   if (p.action === 'site') return json_(siteLead_(p));       // website lead, fallback when POST is blocked
   if (p.action === 'register') return json_(register_(p));   // fallback when POST is blocked
   return json_(status_(rows_(sheet_())));
@@ -148,7 +149,7 @@ const SITE = {
   SHEET_TITLE: 'HyperActive 360 — Website leads',
   SHEET_KEY: 'SHEET_ID_SITE',
   HEADERS: ['Received (Dubai)', 'Name', 'WhatsApp / phone', 'Email', 'Form', 'Wants', 'People', 'Slots', 'Organisation', 'Date wanted',
-            'Ad angle', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'Referrer', 'Landing page', 'Status', 'Notes']
+            'Ad angle', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'Referrer', 'Landing page', 'Status', 'Notes', 'Birthday', 'Referred by']
 };
 
 function siteSheet_() {
@@ -173,22 +174,45 @@ function siteLead_(f) {
   const c = (k, n) => safeCell_(clean_(f[k], n || 150));
   const name = clean_(f.name, 80), phone = clean_(f.phone, 30), email = clean_(f.email, 120).toLowerCase();
   const digits = phone.replace(/\D/g, '');
+  const kind = clean_(f.kind, 20);
+  const bday = clean_(f.birthday, 10);
   if (clean_(f.website, 10)) return { ok: true };                       // bot trap: pretend success
   if (name.length < 2) return { ok: false, error: 'Please add your name.' };
   if (digits.length < 9 || digits.length > 15) return { ok: false, error: 'Please add a valid phone number.' };
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'Please check your email.' };
+  if (kind === 'free40') {
+    if (!email) return { ok: false, error: 'Please add your email.' };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(bday)) return { ok: false, error: 'Please add your birthday.' };
+  }
 
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
     const sh = siteSheet_();
+    if (kind === 'free40') {
+      const n = sh.getLastRow();
+      const rows = n < 2 ? [] : sh.getRange(2, 1, n - 1, 5).getValues();
+      const dup = rows.some(r => String(r[4]) === 'free40' && (String(r[3]).toLowerCase() === email ||
+        String(r[2]).replace(/\D/g, '').slice(-9) === digits.slice(-9)));
+      if (dup) return { ok: false, error: "You're already signed up with this email or phone. We'll message you on WhatsApp." };
+    }
     const when = Utilities.formatDate(new Date(), 'Asia/Dubai', 'yyyy-MM-dd HH:mm');
-    sh.appendRow([when, safeCell_(name), "'" + phone, safeCell_(email), c('kind', 20), c('plan', 30), c('people', 10), c('slots', 80),
+    sh.appendRow([when, safeCell_(name), "'" + phone, safeCell_(email), kind, c('plan', 30), c('people', 10), c('slots', 80),
       c('org', 100), c('date', 60), c('angle', 30), c('utm_source'), c('utm_medium'), c('utm_campaign'), c('utm_content'), c('utm_term'),
-      c('fbclid', 200), c('referrer', 200), c('landing', 200), 'New', '']);
+      c('fbclid', 200), c('referrer', 200), c('landing', 200), 'New', '', bday ? "'" + bday : '', c('ref', 40)]);
     SpreadsheetApp.flush();
     return { ok: true };
   } finally {
     lock.releaseLock();
   }
+}
+
+/** Free first-session counter: sign-ups of kind free40 that were not invited by a friend. Returns a number only. */
+function freeCount_() {
+  const sh = siteSheet_();
+  const n = sh.getLastRow();
+  if (n < 2) return { ok: true, count: 0 };
+  const rows = sh.getRange(2, 1, n - 1, 23).getValues();
+  const count = rows.filter(r => String(r[4]) === 'free40' && !String(r[22]).trim()).length;
+  return { ok: true, count: count };
 }
