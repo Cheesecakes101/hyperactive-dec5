@@ -1,7 +1,7 @@
 /* HyperActive 360 site settings. Edit these, commit, and GitHub Pages updates in about a minute. */
 window.HA_CONFIG = {
   // Google Apps Script web app that saves sign-ups into the Google Sheet "HyperActive 360 — Website leads".
-  API: 'https://script.google.com/macros/s/AKfycbwjjz6YqpoF8OeB4taa_1Sq56j9CiOpYsRnyMNEApPSy2Kn3gv4InRIWJ3_Nv2BtlI3cg/exec',
+  API: 'https://script.google.com/macros/s/AKfycbwebe0OqG-EKZ-Nb_NJ5R_kRzFn7T0cqgm-N-yKF1ZSqEEjsxG6oLBnNJLGpeFvPKZh/exec',
 
   // WhatsApp number in international format, digits only.
   WHATSAPP: '971521148857',
