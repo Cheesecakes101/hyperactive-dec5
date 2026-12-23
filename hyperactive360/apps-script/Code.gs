@@ -198,7 +198,7 @@ function siteLead_(f) {
     }
     const when = Utilities.formatDate(new Date(), 'Asia/Dubai', 'yyyy-MM-dd HH:mm');
     sh.appendRow([when, safeCell_(name), "'" + phone, safeCell_(email), kind, c('plan', 30), c('people', 10), c('slots', 80),
-      c('org', 100), c('date', 60), c('angle', 30), c('utm_source'), c('utm_medium'), c('utm_campaign'), c('utm_content'), c('utm_term'),
+      c('org', 100), f.date ? "'" + c('date', 60) : '', c('angle', 30), c('utm_source'), c('utm_medium'), c('utm_campaign'), c('utm_content'), c('utm_term'),
       c('fbclid', 200), c('referrer', 200), c('landing', 200), 'New', '', bday ? "'" + bday : '', c('ref', 40)]);
     SpreadsheetApp.flush();
     return { ok: true };
