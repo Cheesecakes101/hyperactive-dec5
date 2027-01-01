@@ -56,3 +56,16 @@
   .fr-copy h1{font-size:clamp(32px,9vw,44px)}
   .fr-card>form,.fr-ok{padding:24px 18px 20px}
 }
+
+/* session slot picker */
+.slots{border:0;padding:0;margin:4px 0 16px}
+.slots legend{font-size:14px;color:var(--mute);font-weight:600;margin-bottom:8px}
+.slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slot{position:relative;display:block;cursor:pointer}
+.slot input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.slot span{display:flex;flex-direction:column;gap:2px;min-height:52px;justify-content:center;padding:8px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:#070a1c;font-size:15px;line-height:1.25}
+.slot small{color:var(--mute);font-size:12px}
+.slot input:checked + span{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(0,229,255,.25);background:#0b1430}
+.slot input:focus-visible + span{outline:2px solid var(--cyan);outline-offset:2px}
+.slots[aria-invalid=true] .slot span{border-color:#ff5c7a}
+@media (max-width:340px){.slot-grid{grid-template-columns:1fr}}

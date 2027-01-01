@@ -32,6 +32,24 @@
   for (var yr = thisYear - 5; yr >= thisYear - 95; yr--) y.add(new Option(yr, yr));
 
   var first = new Date(C.FIRST_SESSION_DATE || Date.now());
+
+  /* ---- Session slots (from config.js SLOTS; past ones hidden) ---- */
+  var grid = $('#slot-grid'), now = Date.now();
+  var slots = (C.SLOTS || []).filter(function (s) { return new Date(s[0]).getTime() > now + 3 * 3600 * 1000; });
+  if (!slots.length) { $('#slots').hidden = true; }
+  slots.forEach(function (s, i) {
+    var parts = s[1].split(', ');
+    var lab = document.createElement('label'); lab.className = 'slot';
+    var inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'slot'; inp.value = s[1]; inp.dataset.when = s[0];
+    var sp = document.createElement('span');
+    var b = document.createElement('b'); b.textContent = parts[0];
+    var sm = document.createElement('small'); sm.textContent = (parts[1] || '') + (i === 0 ? ' · first session' : '');
+    sp.appendChild(b); sp.appendChild(sm); lab.appendChild(inp); lab.appendChild(sp); grid.appendChild(lab);
+  });
+  function chosenSlot() { var r = form.querySelector('input[name=slot]:checked'); return r || null; }
+  grid.addEventListener('change', function () {
+    var r = chosenSlot(); if (r) { first = new Date(r.dataset.when); $('#slots').removeAttribute('aria-invalid'); onBday(); }
+  });
   function ageOn(bd, when) {
     var a = when.getFullYear() - bd.getFullYear();
     if (when.getMonth() < bd.getMonth() || (when.getMonth() === bd.getMonth() && when.getDate() < bd.getDate())) a--;
@@ -84,6 +102,8 @@
     if (name.length < 2) return err('Please add your full name.', form.elements.name);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err('Please check your email address.', form.elements.email);
     if (digits.length < 9 || digits.length > 15) return err('Please add your WhatsApp number, e.g. +971 50 123 4567.', form.elements.phone);
+    var slotEl = chosenSlot();
+    if (slots.length && !slotEl) { $('#slots').setAttribute('aria-invalid', 'true'); return err('Please pick your session.', form.querySelector('input[name=slot]')); }
     if (!bd) return err('Please add your birthday.', !d.value ? d : !m.value ? m : y);
     if (bd === 'bad') return err('That date doesn’t exist. Please check the day and month.', d);
     if (ageOn(bd, first) < 6) return err('Sessions are for ages 6 and up.', y);
@@ -92,7 +112,7 @@
     var src = {}; try { src = JSON.parse(sessionStorage.getItem('ha_src') || '{}'); } catch (e) {}
     var iso = bd.getFullYear() + '-' + String(bd.getMonth() + 1).padStart(2, '0') + '-' + String(bd.getDate()).padStart(2, '0');
     var data = { form: 'site', kind: 'free40', name: name, email: email, phone: phone, birthday: iso, ref: ref, page: location.pathname,
-      date: C.FIRST_SESSION_LABEL || '' };
+      date: slotEl ? slotEl.value : (C.FIRST_SESSION_LABEL || ''), slots: slotEl ? slotEl.value : '' };
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'referrer', 'landing'].forEach(function (k) { if (src[k]) data[k] = src[k]; });
 
     var btn = $('#go'), label = $('#go-label'), old = label.textContent;
@@ -124,7 +144,8 @@
       var wa = 'https://wa.me/' + C.WHATSAPP + '?text=' + encodeURIComponent('Hi HyperActive 360! I’m ' + name + ' and I’d like my free first session. Email: ' + form.elements.email.value.trim());
       $('#share-wa').closest('li').insertAdjacentHTML('beforebegin', '<li><b>Send us your details</b><span>Our sign-up sheet didn’t answer. Tap below so we don’t miss you.</span><a class="btn" target="_blank" rel="noopener" href="' + wa + '">Send on WhatsApp</a></li>');
     }
-    var msg = 'I just got a free first session at HyperActive 360 in Al Quoz (immersive workout, starts ' + (C.FIRST_SESSION_LABEL || 'in January') + '). Come with me, yours is free too: ' + link;
+    var slotEl = chosenSlot(); if (slotEl && $('#ok-slot')) $('#ok-slot').textContent = slotEl.value;
+    var msg = 'I just got a free first session at HyperActive 360 in Al Quoz (immersive workout, Saturdays 10am and Wednesdays 7pm). Come with me, yours is free too: ' + link;
     $('#share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
     $('#share-wa').addEventListener('click', function () { track('friend_invite', { method: 'whatsapp' }); });
     $('#copy').addEventListener('click', function () {
